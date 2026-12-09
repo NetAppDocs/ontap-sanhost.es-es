@@ -23,9 +23,9 @@ Las funciones compatibles con la configuración del host mediante NVMe over Fabr
 | Característica | Versión de host de SUSE Linux Enterprise Server | Versión ONTAP 
 
 
-| NVMe/FC y NVMe/TCP informan de todas las rutas optimizadas en los sistemas ASA r2  a| 
+| NVMe/FC y NVMe/TCP informan de todas las rutas optimizadas con el indicador san-multipathing de SVM active-active activado  a| 
 16
-| 9.16.1 o posterior 
+| 9.19.1 o posterior 
 
 
 | El cifrado de seguridad de la capa de transporte (TLS) 1.3 es compatible con NVMe/TCP  a| 
@@ -33,7 +33,7 @@ Las funciones compatibles con la configuración del host mediante NVMe over Fabr
 | 9.16.1 o posterior 
 
 
-| Se admite la autenticación segura en banda a través de NVMe/TCP entre un host RHEL y un controlador ONTAP  a| 
+| Se admite la autenticación segura en banda a través de NVMe/TCP entre un host de SUSE Linux Enterprise Server y un controlador ONTAP  a| 
 15 SP4 o posterior
 | 9.12.1 o posterior 
 
@@ -94,4 +94,5 @@ NOTE: Para obtener detalles sobre las configuraciones admitidas, consulte lalink
 .Información relacionada
 * link:https://docs.netapp.com/us-en/asa-r2/index.html["Conoce los sistemas ASA r2"^]
 * link:https://docs.netapp.com/us-en/ontap/san-admin/start-nvme-fc-service-svm-task.html["Obtenga información sobre la gestión de protocolos NVMe"^]
+* link:https://docs.netapp.com/us-en/ontap/san-admin/multipath-automatic-lif-failover-support.html#san-supported-multipath-configurations["Compatibilidad de ONTAP con el multipathing en SAN y la conmutación automática por error de LIF"^]
 

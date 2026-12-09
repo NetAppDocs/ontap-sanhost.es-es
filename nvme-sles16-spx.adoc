@@ -1,10 +1,10 @@
 ---
 sidebar: sidebar 
 permalink: nvme-sles16-spx.html 
-keywords: nvme, linux, suse, sles, SUSE Linux Enterprise Server, 16, SPx, server, enterprise 
-summary: Describe cómo configurar NVMe/FC para SUSE Linux Enterprise Server 16 con ONTAP. 
+keywords: nvme, linux, suse, sles, SUSE Linux Enterprise Server, 16.x, SPx, server, enterprise 
+summary: Describe cómo configurar NVMe/FC para SUSE Linux Enterprise Server 16.x con ONTAP. 
 ---
-= Configura SUSE Linux Enterprise Server 16 para NVMe-oF con almacenamiento ONTAP
+= Configurar SUSE Linux Enterprise Server 16.x para NVMe-oF con almacenamiento ONTAP
 :toc: macro
 :hardbreaks:
 :toclevels: 1
@@ -19,9 +19,9 @@ summary: Describe cómo configurar NVMe/FC para SUSE Linux Enterprise Server 16 
 
 
 [role="lead"]
-El host SUSE Linux Enterprise Server 16 es compatible con los protocolos NVMe over Fibre Channel (NVMe/FC) y NVMe over TCP (NVMe/TCP) con Asymmetric Namespace Access (ANA). ANA proporciona funcionalidad de multivía equivalente a asymmetric logical unit access (ALUA) en entornos iSCSI y FCP.
+El host SUSE Linux Enterprise Server 16.x admite los protocolos NVMe over Fibre Channel (NVMe/FC) y NVMe over TCP (NVMe/TCP) con acceso asimétrico a espacios de nombres (ANA). ANA proporciona una funcionalidad de multirruta equivalente al acceso asimétrico a unidades lógicas (ALUA) en entornos iSCSI y FCP.
 
-Aprende cómo configurar hosts NVMe over Fabrics (NVMe-oF) para SUSE Linux Enterprise Server 16. Para más información sobre soporte y funciones, consulta link:nvme-sles-supported-features.html["Compatibilidad y funciones de ONTAP"].
+Descubre cómo configurar hosts NVMe over Fabrics (NVMe-oF) para SUSE Linux Enterprise Server 16.x. Para obtener más información sobre asistencia técnica y funcionalidades, consulta link:nvme-sles-supported-features.html["Compatibilidad y funciones de ONTAP"].
 
 NVMe-oF con SUSE Linux Enterprise Server 16 tiene las siguientes limitaciones conocidas:
 
@@ -53,7 +53,7 @@ Para obtener información acerca de cómo activar el BIOS HBA, consulte la docum
 Para configurar su host para NVMe-oF, debe instalar los paquetes de software de host y NVMe, habilitar rutas múltiples y verificar la configuración NQN de su host.
 
 .Pasos
-. Instala SUSE Linux Enterprise Server 16 en el servidor. Después de que termine la instalación, verifica que estás usando el kernel de SUSE Linux Enterprise Server 16 especificado:
+. Instala SUSE Linux Enterprise Server 16.x en el servidor. Una vez finalizada la instalación, comprueba que estás ejecutando el kernel especificado de SUSE Linux Enterprise Server 16.x:
 +
 [source, cli]
 ----
@@ -65,7 +65,7 @@ Ejemplo de versión del kernel de SUSE Linux Enterprise Server:
 +
 [listing]
 ----
-6.12.0-160000.6-default
+6.12.0-160100.9-default
 ----
 . Instale el `nvme-cli` paquete:
 +
@@ -79,7 +79,7 @@ El siguiente ejemplo muestra un  `nvme-cli` versión del paquete:
 +
 [listing]
 ----
-nvme-cli-2.11+29.g35e62868-160000.1.1.x86_64
+nvme-cli-2.16+2.g881f14769-160100.2.1.x86_64
 ----
 . Instale el `libnvme` paquete:
 +
@@ -93,7 +93,7 @@ El siguiente ejemplo muestra un  `libnvme` versión del paquete:
 +
 [listing]
 ----
-libnvme1-1.11+17.g6d55624d-160000.1.1.x86_64
+libnvme1-1.16.1+11.g4a99198c-160100.2.1.x86_64
 ----
 . En el host, verifique la cadena hostnqn en  `/etc/nvme/hostnqn` :
 +
@@ -169,8 +169,8 @@ Debe ver la siguiente salida:
 +
 [listing]
 ----
-SN37A92079
-SN37A92079
+SN1700E2P
+SN1700E2P
 ----
 .. Mostrar las descripciones del modelo:
 +
@@ -184,8 +184,8 @@ Debe ver la siguiente salida:
 +
 [listing]
 ----
-Emulex SN37A92079 32Gb 2-Port Fibre Channel Adapter
-Emulex SN37A92079 32Gb 2-Port Fibre Channel Adapter
+HPE SN1700E 64Gb 2p FC HBA
+HPE SN1700E 64Gb 2p FC HBA
 ----
 
 
@@ -203,8 +203,8 @@ El siguiente ejemplo muestra las versiones de firmware:
 +
 [listing]
 ----
-14.4.393.53, sli-4:6:d
-14.4.393.53, sli-4:6:d
+14.4.731.21, sli-4:6:d
+14.4.731.21, sli-4:6:d
 ----
 .. Mostrar la versión del controlador de la bandeja de entrada:
 +
@@ -218,7 +218,7 @@ El siguiente ejemplo muestra una versión del controlador:
 +
 [listing]
 ----
-0:14.4.0.11
+0:15.0.0.0
 ----
 
 
@@ -243,8 +243,8 @@ Deberías ver una salida similar a:
 +
 [listing]
 ----
-0x100000109bdacc75
-0x100000109bdacc76
+0x10005cba2cfca7ea
+0x10005cba2cfca7eb
 ----
 . Compruebe que los puertos de iniciador estén en línea:
 +
@@ -273,42 +273,21 @@ cat /sys/class/scsi_host/host*/nvme_info
 =====
 [listing, subs="+quotes"]
 ----
-NVME Initiator Enabled
-XRI Dist lpfc0 Total 6144 IO 5894 ELS 250
-NVME LPORT lpfc0 WWPN x100000109bdacc75 WWNN x200000109bdacc75 DID x060100 *ONLINE*
-NVME RPORT       WWPN x2001d039ea951c45 WWNN x2000d039ea951c45 DID x080801 *TARGET DISCSRVC ONLINE*
-NVME RPORT       WWPN x2003d039ea951c45 WWNN x2000d039ea951c45 DID x080d01 *TARGET DISCSRVC ONLINE*
-NVME RPORT       WWPN x2024d039eab31e9c WWNN x2023d039eab31e9c DID x020a09 *TARGET DISCSRVC ONLINE*
-NVME RPORT       WWPN x2026d039eab31e9c WWNN x2023d039eab31e9c DID x020a08 *TARGET DISCSRVC ONLINE*
-NVME RPORT       WWPN x2003d039ea5cfc90 WWNN x2002d039ea5cfc90 DID x061b01 *TARGET DISCSRVC ONLINE*
-NVME RPORT       WWPN x2012d039ea5cfc90 WWNN x2011d039ea5cfc90 DID x061b05 *TARGET DISCSRVC ONLINE*
-NVME RPORT       WWPN x2005d039ea5cfc90 WWNN x2002d039ea5cfc90 DID x061201 *TARGET DISCSRVC ONLINE*
-NVME RPORT       WWPN x2014d039ea5cfc90 WWNN x2011d039ea5cfc90 DID x061205 *TARGET DISCSRVC ONLINE*
-
-NVME Statistics
-LS: Xmt 0000017242 Cmpl 0000017242 Abort 00000000
-LS XMIT: Err 00000000  CMPL: xb 00000000 Err 00000000
-Total FCP Cmpl 0000000000378362 Issue 00000000003783c7 OutIO 0000000000000065
-        abort 00000409 noxri 00000000 nondlp 0000003a qdepth 00000000 wqerr 00000000 err 00000000
-FCP CMPL: xb 00000409 Err 0000040a
-
-NVME Initiator Enabled
-XRI Dist lpfc1 Total 6144 IO 5894 ELS 250
-NVME LPORT lpfc1 WWPN x100000109bdacc76 WWNN x200000109bdacc76 DID x062800 *ONLINE*
-NVME RPORT       WWPN x2002d039ea951c45 WWNN x2000d039ea951c45 DID x080701 *TARGET DISCSRVC ONLINE*
-NVME RPORT       WWPN x2004d039ea951c45 WWNN x2000d039ea951c45 DID x081501 *TARGET DISCSRVC ONLINE*
-NVME RPORT       WWPN x2025d039eab31e9c WWNN x2023d039eab31e9c DID x020913 *TARGET DISCSRVC ONLINE*
-NVME RPORT       WWPN x2027d039eab31e9c WWNN x2023d039eab31e9c DID x020912 *TARGET DISCSRVC ONLINE*
-NVME RPORT       WWPN x2006d039ea5cfc90 WWNN x2002d039ea5cfc90 DID x061401 *TARGET DISCSRVC ONLINE*
-NVME RPORT       WWPN x2015d039ea5cfc90 WWNN x2011d039ea5cfc90 DID x061405 *TARGET DISCSRVC ONLINE*
-NVME RPORT       WWPN x2004d039ea5cfc90 WWNN x2002d039ea5cfc90 DID x061301 *TARGET DISCSRVC ONLINE*
-NVME RPORT       WWPN x2013d039ea5cfc90 WWNN x2011d039ea5cfc90 DID x061305 *TARGET DISCSRVC ONLINE*
-
+NVME RPORT       WWPN x2002d039ea951c45 WWNN x2000d039ea951c45 DID x080701 TARGET DISCSRVC ONLINE
+NVME RPORT       WWPN x2004d039ea951c45 WWNN x2000d039ea951c45 DID x081501 TARGET DISCSRVC ONLINE
+NVME RPORT       WWPN x2025d039eab31e9c WWNN x2023d039eab31e9c DID x020913 TARGET DISCSRVC ONLINE
+NVME RPORT       WWPN x2027d039eab31e9c WWNN x2023d039eab31e9c DID x020912 TARGET DISCSRVC ONLINE
+NVME RPORT       WWPN x2006d039ea5cfc90 WWNN x2002d039ea5cfc90 DID x061401 TARGET DISCSRVC ONLINE
+NVME RPORT       WWPN x2015d039ea5cfc90 WWNN x2011d039ea5cfc90 DID x061405 TARGET DISCSRVC ONLINE
+NVME RPORT       WWPN x2004d039ea5cfc90 WWNN x2002d039ea5cfc90 DID x061301 TARGET DISCSRVC ONLINE
+NVME RPORT       WWPN x2013d039ea5cfc90 WWNN x2011d039ea5cfc90 DID x061305 TARGET DISCSRVC ONLINE
 NVME Statistics
 LS: Xmt 0000017428 Cmpl 0000017428 Abort 00000000
 LS XMIT: Err 00000000  CMPL: xb 00000000 Err 00000000
-Total FCP Cmpl 00000000003443be Issue 000000000034442a OutIO 000000000000006c
-        abort 00000491 noxri 00000000 nondlp 00000086 qdepth 00000000 wqerr 00000000 err 00000000
+Total FCP Cmpl 00000000003443be Issue 000000000034442a OutIO
+000000000000006c
+        abort 00000491 noxri 00000000 nondlp 00000086 qdepth
+00000000 wqerr 00000000 err 00000000
 FCP CMPL: xb 00000491 Err 00000494
 ----
 =====
@@ -332,8 +311,8 @@ El siguiente ejemplo muestra las versiones del controlador y del firmware:
 +
 [listing]
 ----
-QLE2772 FW:v9.15.06 DVR:v10.02.09.400-k-debug
-QLE2772 FW:v9.15.06 DVR:v10.02.09.400-k-debug
+QLE2872 FW:v9.15.17 DVR:v10.02.10.100-k
+QLE2872 FW:v9.15.17 DVR:v10.02.10.100-k
 ----
 . Compruebe que `ql2xnvmeenable` está configurado. Esto permite que el adaptador Marvell funcione como iniciador NVMe/FC:
 +
@@ -512,7 +491,7 @@ La configuración para NVMe/TCP `ctrl_loss_tmo timeout` se establece automática
 [[step-4-optionally-modify-the-iopolicy-in-the-udev-rules]]
 == Paso 4: Opcionalmente, modifique la iopolicy en las reglas de udev
 
-A partir de SUSE Linux Enterprise Server 16, la iopolicy predeterminada para NVMe-oF es `queue-depth`. Si quieres cambiar la iopolicy a `round-robin`, modifica el archivo de reglas udev así:
+A partir de SUSE Linux Enterprise Server 16.x, la política de E/S predeterminada para NVMe-oF está configurada en `queue-depth`. Si quieres cambiar la política de E/S a `round-robin`, modifica el archivo de reglas de udev de la siguiente manera:
 
 .Pasos
 . Abra el archivo de reglas de udev en un editor de texto con privilegios de root:
@@ -623,17 +602,12 @@ systemctl status nvmf-autoconnect.service
 ====
 [listing]
 ----
-nvmf-autoconnect.service - Connect NVMe-oF subsystems automatically during boot
-  Loaded: loaded (/usr/lib/systemd/system/nvmf-autoconnect.service; enabled; vendor preset: disabled)
-  Active: inactive (dead) since Thu 2024-05-25 14:55:00 IST; 11min ago
-Process: 2108 ExecStartPre=/sbin/modprobe nvme-fabrics (code=exited, status=0/SUCCESS)
-Process: 2114 ExecStart=/usr/sbin/nvme connect-all (code=exited, status=0/SUCCESS)
-Main PID: 2114 (code=exited, status=0/SUCCESS)
+○ nvmf-autoconnect.service - Connect NVMe-oF subsystems automatically during boot
+     Loaded: loaded (/usr/lib/systemd/system/nvmf-autoconnect.service; enabled; preset: enabled)
+     Active: inactive (dead)
+  Condition: start condition unmet at Tue 2026-11-03 03:15:50 EST; 22h ago
 
-systemd[1]: Starting Connect NVMe-oF subsystems automatically during boot...
-nvme[2114]: traddr=nn-0x201700a098fd4ca6:pn-0x201800a098fd4ca6 is already connected
-systemd[1]: nvmf-autoconnect.service: Deactivated successfully.
-systemd[1]: Finished Connect NVMe-oF subsystems automatically during boot.
+Nov 03 03:15:50 R650-14-192 systemd[1]: Connect NVMe-oF subsystems automatically during boot skipped, no trigger condition checks
 ----
 ====
 . Compruebe que `nvmefc-boot-connections.service` está activado:
@@ -712,7 +686,6 @@ Debe ver la siguiente salida:
 [listing]
 ----
 queue-depth
-queue-depth
 ----
 
 
@@ -743,17 +716,13 @@ Namespace Usage    Format             FW             Rev
 nvme list-subsys /dev/<controller_ID>
 ----
 +
-
-NOTE: A partir de ONTAP 9.16.1, NVMe/FC y NVMe/TCP informan todas las rutas optimizadas en los sistemas ASA r2.
-
-+
 [role="tabbed-block"]
 ====
 .NVMe/FC
 --
-Los siguientes ejemplos de salida muestran un espacio de nombres alojado en un controlador ONTAP de dos nodos para AFF, FAS, ASA o ASA r2 con NVMe/FC.
+Los siguientes ejemplos de salida muestran un espacio de nombres alojado en un controlador ONTAP de dos nodos para un sistema AFF, FAS, ASA o ASA con NVMe/FC.
 
-.Mostrar ejemplo de salida para AFF, FAS o ASA
+.Mostrar una salida de ejemplo de AFF, FAS y ASA (active-active-scsi-only)
 [%collapsible]
 =====
 [listing, subs="+quotes"]
@@ -766,7 +735,7 @@ Los siguientes ejemplos de salida muestran un espacio de nombres alojado en un c
 +- nvme117 *fc* traddr=nn-0x234ed039ea359e4a:pn-0x2363d039ea359e4a,host_traddr=nn-0x20000090fae0ec89:pn-0x10000090fae0ec89 *live non-optimized*
 ----
 =====
-.Mostrar ejemplo de salida para ASA r2
+.Mostrar un ejemplo de salida de ASA (activo-activo)
 [%collapsible]
 =====
 [listing, subs="+quotes"]
@@ -783,9 +752,9 @@ nvme-subsys96 - NQN=nqn.1992-08.om.netapp:sn.b351b2b6777b11f0b3c2d039ea5cfc91:su
 --
 .NVMe/TCP
 --
-Los siguientes ejemplos de salida muestran un espacio de nombres alojado en un controlador ONTAP de dos nodos para sistemas AFF, FAS, ASA o ASA r2 con NVMe/TCP.
+Los siguientes ejemplos de salida muestran un espacio de nombres alojado en un controlador ONTAP de dos nodos para sistemas AFF, FAS, ASA o ASA con NVMe/TCP.
 
-.Mostrar ejemplo de salida para AFF, FAS o ASA
+.Mostrar una salida de ejemplo de AFF, FAS y ASA (active-active-scsi-only)
 [%collapsible]
 =====
 [listing, subs="+quotes"]
@@ -799,7 +768,7 @@ nvme-subsys9 - NQN=nqn.1992-08.com.netapp:sn.9927e165694211f0b4f4d039eab31e9d:su
  +- nvme9 *tcp* traddr=192.168.38.10,trsvcid=4420,host_traddr=192.168.38.20,src_addr=192.168.38.20 *live optimized*
 ----
 =====
-.Mostrar ejemplo de salida para ASA r2
+.Mostrar un ejemplo de salida de ASA (activo-activo)
 [%collapsible]
 =====
 [listing, subs="+quotes"]
@@ -869,7 +838,7 @@ nvme netapp ontapdevices -o json
 [[step-8-create-a-persistent-discovery-controller]]
 == Paso 8: Crear un controlador de descubrimiento persistente
 
-Puedes crear un controlador de descubrimiento persistente (PDC) para un host SUSE Linux Enterprise Server 16. Se necesita un PDC para detectar automáticamente una operación de adición o eliminación de un subsistema NVMe y cambios en los datos de la página de registro de descubrimiento.
+Puedes crear un controlador de detección persistente (PDC) para un host de SUSE Linux Enterprise Server 16.x. Se requiere un PDC para detectar automáticamente operaciones de adición o eliminación de un subsistema NVMe, así como cambios en los datos de la página del registro de detección.
 
 .Pasos
 . Compruebe que los datos de la página de registro de detección estén disponibles y que se puedan recuperar mediante la combinación de LIF de destino y puerto iniciador:
@@ -1025,7 +994,7 @@ Transport Service Identifier: 8009
 [[step-9-set-up-secure-in-band-authentication]]
 == Paso 9: Configurar la autenticación segura en banda
 
-Se admite la autenticación segura en banda sobre NVMe/TCP entre un host SUSE Linux Enterprise Server 16 y un controlador ONTAP.
+Se admite la autenticación segura en banda a través de NVMe/TCP entre un host SUSE Linux Enterprise Server 16.x y un controlador ONTAP.
 
 Cada host o controlador debe estar asociado con un `DH-HMAC-CHAP` Clave para configurar la autenticación segura. Una clave DH-HMAC-CHAP es una combinación del NQN del host o controlador NVMe y un secreto de autenticación configurado por el administrador. Para autenticar a su par, un host o controlador NVMe debe reconocer la clave asociada con el par.
 
@@ -1261,7 +1230,7 @@ NOTE: Realice los siguientes pasos en el host de SUSE Linux Enterprise Server, e
 .Pasos
 . Comprueba que tienes lo siguiente  `ktls-utils` ,  `openssl` , y  `libopenssl` paquetes instalados en el host:
 +
-.. Verificar el  `ktls-utils` :
+.. Comprueba el `ktls-u7tils`:
 +
 [source, cli]
 ----
@@ -1273,7 +1242,7 @@ Debería ver el siguiente resultado mostrado:
 +
 [listing]
 ----
-ktls-utils-0.10+33.g311d943-160000.2.2.x86_64
+ktls-utils-1.4.0+5.gddea5b0-160100.2.1.x86_64
 ----
 .. Verificar los paquetes SSL:
 +
@@ -1287,10 +1256,12 @@ rpm -qa | grep ssl
 ====
 [listing]
 ----
-libopenssl3-3.5.0-160000.3.2.x86_64
-openssl-3.5.0-160000.2.2.noarch
-openssl-3-3.5.0-160000.3.2.x86_64
-libopenssl3-x86-64-v3-3.5.0-160000.3.2.x86_64
+ libopenssl3-3.5.0-160100.3.2.x86_64
+libopenssl3-x86-64-v3-3.5.0-160100.3.2.x86_64
+openssl-3.5.0-160100.2.1.noarch
+openssl-3-3.5.0-160100.3.2.x86_64
+libopenssl-3-devel-3.5.0-160100.3.2.x86_64
+libopenssl-devel-3.5.0-160100.2.1.noarch
 ----
 ====
 
@@ -1311,19 +1282,22 @@ cat /etc/tlshd.conf
 loglevel=0
 tls=0
 nl=0
-
 [authenticate]
-#keyrings= <keyring>;<keyring>;<keyring>
-
+keyrings=.nvme
 [authenticate.client]
 #x509.truststore= <pathname>
+#x509.crl= <pathname>
 #x509.certificate= <pathname>
 #x509.private_key= <pathname>
-
+#x509.pq.certificate= <pathname>
+#x509.pq.private_key= <pathname>
 [authenticate.server]
 #x509.truststore= <pathname>
+#x509.crl= <pathname>
 #x509.certificate= <pathname>
 #x509.private_key= <pathname>
+#x509.pq.certificate= <pathname>
+#x509.pq.private_key= <pathname>
 ----
 ====
 . Activar `tlshd` para iniciar en el arranque del sistema:
@@ -1345,15 +1319,18 @@ systemctl status tlshd
 [listing]
 ----
 tlshd.service - Handshake service for kernel TLS consumers
-   Loaded: loaded (/usr/lib/systemd/system/tlshd.service; enabled; preset: disabled)
-   Active: active (running) since Wed 2024-08-21 15:46:53 IST; 4h 57min ago
-     Docs: man:tlshd(8)
-Main PID: 961 (tlshd)
-   Tasks: 1
-     CPU: 46ms
-   CGroup: /system.slice/tlshd.service
-       └─961 /usr/sbin/tlshd
-Aug 21 15:46:54 RX2530-M4-17-153 tlshd[961]: Built from ktls-utils 0.11-dev on Mar 21 2024 12:00:00
+     Loaded: loaded (/usr/lib/systemd/system/tlshd.service; enabled; preset: disabled)
+     Active: active (running) since Mon 2026-11-02 23:54:19 EST; 1 day 2h ago
+ Invocation: dc287eb1bf564ad385c619108c9fe03a
+       Docs: man:tlshd(8)
+   Main PID: 1306 (tlshd)
+      Tasks: 1
+        CPU: 607ms
+     CGroup: /system.slice/tlshd.service
+             └─1306 /usr/sbin/tlshd
+
+Nov 02 23:54:20 R650-13-117 tlshd[1306]: Built from ktls-utils 1.4.0 on Jun 12 2026 14:45:50
+Nov 02 23:54:20 R650-13-117 tlshd[1306]: Kernel capabilities: session_tags=supported remote_peerids=supported
 ----
 ====
 . Genere el PSK de TLS mediante el `nvme gen-tls-key`comando :
@@ -1473,7 +1450,7 @@ nvme-subsys0 - NQN=nqn.1992-08.com.netapp:sn.9927e165694211f0b4f4d039eab31e9d:su
 ----
 
 
-. Agregue el destino y verifique la conexión TLS al subsistema ONTAP especificado:
+. Comprueba la conexión TLS con el subsistema ONTAP especificado:
 +
 [source, cli]
 ----
