@@ -16,7 +16,7 @@ summary: Es posible usar los ajustes de configuración del host SAN de ONTAP par
 
 
 [role="lead"]
-Las utilidades de host de Windows son un conjunto de programas de software con documentación que le permiten conectar hosts de Windows a discos virtuales (LUN) en una SAN NetApp .  Cuando instale las utilidades de host de Windows en un host de Windows Server 2025, podrá utilizarlas para ayudarle a administrar las operaciones de protocolo FCP e iSCSI con LUN de ONTAP . .
+Las Windows Host Utilities son un conjunto de programas de software con documentación que te permiten conectar hosts de Windows a discos virtuales (LUN) en una SAN de NetApp. Cuando instalas las Windows Host Utilities en un host de Windows Server 2025, puedes usar las Host Utilities para ayudarte a gestionar las operaciones de los protocolos FCP e iSCSI con los LUN de ONTAP.
 
 
 
@@ -140,7 +140,7 @@ Los siguientes ejemplos muestran la configuración correcta para las LUN de ONTA
 
 +
 
-NOTE: La política MPIO recomendada es Round Robin con subconjunto.
+NOTE: La política MPIO recomendada es Mínima profundidad de cola.
 
 +
 [role="tabbed-block"]
@@ -156,7 +156,7 @@ Una configuración ASA debe tener un grupo de rutas activas/optimizadas con prio
 ----
 C:\TOOLS>mpclaim -s -d 13
 
-MPIO Disk13: 04 Paths, Round Robin with Subset, Symmetric Access
+MPIO Disk13: 04 Paths, Least Queue Depth, Symmetric Access
     Controlling DSM: Microsoft DSM
     SN: 600A09803831397A545D586E362D2F54
     Supported Load Balance Policies: FOO RR RRWS LQD WP LB
@@ -194,7 +194,7 @@ Una configuración AFF o FAS debe tener dos grupos de rutas con diferentes prior
 ----
 C:\Windows\system32>mpclaim -s -d 0
 
-MPIO Disk0: 04 Paths, Round Robin with Subset, Implicit Only
+MPIO Disk0: 04 Paths, Least Queue Depth, Implicit Only
     Controlling DSM: Microsoft DSM
     SN: 600A0980383136724D5D546931437933
     Supported Load Balance Policies: FOO RRWS LQD WP LB

@@ -23,9 +23,9 @@ Las funciones compatibles con la configuración del host mediante NVMe over Fabr
 | Característica | Versión del host RHEL | Versión ONTAP 
 
 
-| NVMe/FC y NVMe/TCP informan de todas las rutas optimizadas en los sistemas ASA r2  a| 
+| NVMe/FC y NVMe/TCP informan de todas las rutas optimizadas con el indicador san-multipathing de SVM active-active activado  a| 
 9.0 o posterior
-| 9.16.1 o posterior 
+| 9.19.1 o posterior 
 
 
 | Se admite la autenticación segura en banda a través de NVMe/TCP entre un host RHEL y un controlador ONTAP  a| 
@@ -100,4 +100,4 @@ NOTE: Para obtener detalles sobre las configuraciones admitidas, consulte lalink
 | Serie 8 | link:nvme-rhel-8x.html["Configuración de NVMe para RHEL 8.x"] 
 |===
 .Información relacionada
-link:https://docs.netapp.com/us-en/ontap/san-admin/start-nvme-fc-service-svm-task.html["Obtenga información sobre la gestión de protocolos NVMe"^]
+link:https://docs.netapp.com/us-en/ontap/san-admin/start-nvme-fc-service-svm-task.html["Obtenga información sobre la gestión de protocolos NVMe"^] link:https://docs.netapp.com/us-en/ontap/san-admin/multipath-automatic-lif-failover-support.html#san-supported-multipath-configurations["Compatibilidad de ONTAP con el multipathing en SAN y la conmutación automática por error de LIF"^]

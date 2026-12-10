@@ -22,7 +22,7 @@ MPIO detecta los dispositivos NVMe, que se ven bajo la gestión de discos.
 ** PDORemovedPeriod: *130*
 
 
-. Seleccione la directiva MPIO *Round Robin with Subset*.
+. Selecciona la política MPIO *Menor profundidad de cola*.
 . Cambie los valores del Registro:
 +
 [listing]

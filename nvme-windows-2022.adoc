@@ -2,7 +2,7 @@
 sidebar: sidebar 
 permalink: nvme-windows-2022.html 
 keywords: nvme, windows, enterprise 
-summary: 'Es posible configurar NVMe over Fibre Channel (NVMe/FC) en hosts que ejecutan Windows Server 2022 para operar con LUN de ONTAP.' 
+summary: 'Puedes configurar NVMe sobre Fibre Channel (NVMe/FC) en hosts que ejecuten Windows Server 2022 para que funcionen con los espacios de nombres de ONTAP.' 
 ---
 = Configure Windows Server 2022 con NVMe/FC para ONTAP
 :hardbreaks:
@@ -16,7 +16,7 @@ summary: 'Es posible configurar NVMe over Fibre Channel (NVMe/FC) en hosts que e
 
 
 [role="lead"]
-Es posible configurar NVMe over Fibre Channel (NVMe/FC) en hosts que ejecutan Windows Server 2022 para operar con LUN de ONTAP.
+Puedes configurar NVMe sobre Fibre Channel (NVMe/FC) en hosts que ejecuten Windows Server 2022 para que funcionen con los espacios de nombres de ONTAP.
 
 .Acerca de esta tarea
 Es posible usar el siguiente soporte con la configuración de host de NVMe/FC para Windows 2022. También debe revisar las limitaciones conocidas antes de iniciar el proceso de configuración.
@@ -94,7 +94,7 @@ MPIO detecta los dispositivos NVMe, que se ven bajo la gestión de discos.
 ** PDORemovedPeriod: *130*
 
 
-. Seleccione la directiva MPIO *Round Robin with Subset*.
+. Selecciona la política MPIO *Menor profundidad de cola*.
 . Cambie los valores del Registro:
 +
 [listing]
